@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>  
+    <style>
+        @import url('https://googleapis.com');
+        
+        body {
+            background: linear-gradient(135deg, #022c22 0%, #020617 60%, #031c16 100%); 
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Quicksand", sans-serif;
+            color: #f0fdf4;
+            overflow-x: hidden;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .slider-content {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        #picture {
+            width: 100%;
+            height: 35vh; 
+            object-fit: cover; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        #city-card {
+            background: rgba(4, 15, 15, 0.85);
+            backdrop-filter: blur(16px);
+            padding: 24px;
+            border-top: 2px solid rgba(16, 185, 129, 0.2);
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .controls-wrapper {
+            display: flex;
+            width: 100%;
+            background-color: #020617;
+            padding: 12px;
+            box-sizing: border-box;
+            gap: 8px;
+            border-top: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .btn {
+            background-color: #090d16; 
+            color: #a7f3d0;
+            font-size: 16px;
+            font-weight: bold;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            flex: 1;
+            padding: 14px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background-color: #061f1a;
+            color: #10b981; /* Загорается ядовито-зеленым */
+            border-color: #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+        }
+
+        #btn-timer {
+            background-color: #062118;
+            color: #ffffff;
+            border-color: #34d399;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+        #btn-timer:hover {
+            background-color: #041d27;
+            box-shadow: 0 0 15px rgba(52, 211, 153, 0.5);
+        }
+
+        #btn-timer.active {
+            background-color: #2f1608 !important;
+            color: #ffffff !important;
+            border-color: #f97316 !important;
+            box-shadow: 0 0 20px rgba(234, 88, 12, 0.6) !important;
+        }
+        #btn-timer.active:hover {
+            background-color: #311104 !important;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                overflow: hidden; 
+            }
+
+            #container {
+                flex-direction: row;
+                justify-content: center; 
+                height: 100vh; 
+                gap: 0;
+            }
+
+            .slider-content {
+                flex-direction: row;
+                height: 100vh;
+                order: 2; 
+            }
+
+            #picture {
+                height: 100vh; 
+                width: auto; 
+                flex: 1;
+                max-width: calc(100% - 340px); 
+                box-shadow: none;
+            }
+
+            #city-card {
+                width: 340px;
+                height: 100vh;
+                border-top: none;
+                border-left: 2px solid rgba(16, 185, 129, 0.2);
+                padding: 50px 30px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                background: rgba(2, 6, 23, 0.95);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+            }
+
+            .controls-wrapper {
+                display: contents; 
+            }
+
+            .btn {
+                height: 100vh; 
+                width: 80px;
+                flex: none;
+                font-size: 24px;
+                border-radius: 0; 
+                border: none;
+                border-right: 1px solid rgba(16, 185, 129, 0.05);
+                background-color: #050811; 
+            }
+            #last {
+                border-right: none;
+                border-left: 1px solid rgba(16, 185, 129, 0.05);
+            }
+
+            #first { order: 1; }
+            #back { order: 3; }
+      
+            #btn-timer { 
+                position: absolute; 
+                bottom: 30px; 
+                left: 110px; 
+                height: auto; 
+                width: auto;
+                padding: 14px 28px;
+                border-radius: 50px;
+                z-index: 50;
+                font-size: 14px;
+                border: 1px solid #34d399;
+            }
+            #next { order: 4; }
+            #last { order: 5; }
+        }
+  </style>
+  <title>JS - Ciudades de Europa</title>
+</head>
+
+<body class="h-screen sm:min-h-screen flex items-center justify-center p-0 overflow-hidden">
+
+   <div id="container">
+        
+        <div class="controls-wrapper">
+            <button id="first" class="btn">|◀</button>
+            <button id="back" class="btn">BACK</button>
+            <button id="btn-timer" class="btn">▶ PLAY</button>
+            <button id="next" class="btn">NEXT</button>
+            <button id="last" class="btn">▶|</button>
+        </div>
+        
+        <div class="slider-content">
+            <img id="picture" src="./img/madrid.jpg" alt="ciudad">
+            
+            <div id="city-card">
+                <h2 id="city-name" class="text-3xl md:text-4xl font-bold text-emerald-400 mb-6 tracking-wide drop-shadow-[0_0_8px_rgba(16,185,129,0.4)]" style="font-family: 'Lobster', sans-serif;"></h2>
+                <ul id="city-info" class="space-y-3 text-sm text-slate-300 list-disc list-inside font-medium uppercase tracking-wider"></ul>
+            </div>
+        </div>
+
+    </div>
+
+
+     <script src="./js/app.js"></script>
+</body>
+</html>
